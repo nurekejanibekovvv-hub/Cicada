@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Фильмдер</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f0f0; text-align: center; padding: 30px; }
+        .movie { display: inline-block; margin: 15px; cursor: pointer; border-radius: 10px; overflow: hidden; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+        .movie img { width: 200px; height: 300px; display: block; }
+        .movie h3 { margin: 5px 0; }
+        .movie p { font-size: 14px; padding: 0 5px 10px 5px; }
+    </style>
+</head>
+<body>
+    <h1>Фильмдер тізімі</h1>
+
+    <div class="movie" onclick='sendFilm({"name":"Inception","desc":"A thief steals corporate secrets through dreams.","img":"https://m.media-amazon.com/images/I/51v5ZpFyaFL._AC_.jpg"})'>
+        <img src="https://m.media-amazon.com/images/I/51v5ZpFyaFL._AC_.jpg" alt="Inception">
+        <h3>Inception</h3>
+        <p>A thief steals corporate secrets through dreams.</p>
+    </div>
+
+    <div class="movie" onclick='sendFilm({"name":"Interstellar","desc":"A journey through space to save humanity.","img":"https://m.media-amazon.com/images/I/71n6+7bSlaL._AC_SY679_.jpg"})'>
+        <img src="https://m.media-amazon.com/images/I/71n6+7bSlaL._AC_SY679_.jpg" alt="Interstellar">
+        <h3>Interstellar</h3>
+        <p>A journey through space to save humanity.</p>
+    </div>
+
+    <div class="movie" onclick='sendFilm({"name":"Jujutsu Kaisen","desc":"A student battles curses with powerful techniques.","img":"https://upload.wikimedia.org/wikipedia/en/7/7d/Jujutsu_Kaisen_Volume_1.jpg"})'>
+        <img src="https://upload.wikimedia.org/wikipedia/en/7/7d/Jujutsu_Kaisen_Volume_1.jpg" alt="Jujutsu Kaisen">
+        <h3>Jujutsu Kaisen</h3>
+        <p>A student battles curses with powerful techniques.</p>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        const tg = window.Telegram.WebApp;
+
+        function sendFilm(film) {
+            tg.sendData(JSON.stringify(film)); // Ботқа JSON деректерін жібереді
+        }
+    </script>
+</body>
+</html>
